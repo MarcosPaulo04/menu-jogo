@@ -1,0 +1,143 @@
+<?php
+// ============================================================
+// Aqui começa o PHP — você pode adicionar lógica do jogo aqui
+// ============================================================
+
+// Exemplo: variáveis do jogo
+$versao = "0.0.0.1 beta";
+?>
+
+<!DOCTYPE html> <!-- ← AQUI COMEÇA O HTML -->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claw and Ashers - Menu</title>
+
+<!-- ===================== CSS (estilo visual) ===================== -->
+<style>
+    /* Reset e aparência geral */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Orbitron', sans-serif;
+    }
+
+    body {
+        background: #000;
+        color: white;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    h1 {
+        font-size: 4em;
+        text-transform: uppercase;
+        letter-spacing: 5px;
+        margin-bottom: 60px;
+        color: #979ea1;
+        text-shadow: 0 0 20px #000000, 0 0 40px #f0f8f8;
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px #787b7e, 0 0 20px #727375; }
+        to { text-shadow: 0 0 30px #050505, 0 0 60px #f1f0f3; }
+    }
+
+    .menu {
+        display: flex;
+        flex-direction: column;  
+        gap: 20px;
+    }
+
+    button {
+        width: 220px;
+        padding: 15px;
+        font-size: 1.2em;
+        background: rgba(255,255,255,0.1);
+        color: white;
+        border: 2px solid rgba(255,255,255,0.3);
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+        backdrop-filter: blur(4px);
+    }
+
+    button:hover:not(:disabled) {
+        background: rgba(244, 245, 245, 0.4);
+        border-color: #ebebeb;
+        box-shadow: 0 0 15px #4d6927;
+        transform: scale(1.05);
+    }
+
+    button:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
+    .version {
+        position: absolute;
+        bottom: 10px;
+        right: 15px;
+        color: rgba(255,255,255,0.6);
+    }
+</style>
+</head>
+
+<body>
+    <!-- ===================== CONTEÚDO DO HTML ===================== -->
+    <h1>Claw and Ashers</h1>
+
+    <div class="menu">
+        <button id="startBtn">Iniciar Jogo</button>
+        <button id="configBtn" disabled>Configurações</button>
+        <button id="creditsBtn">Créditos</button>
+    </div>
+
+    <div class="version">versão <?php echo $versao; ?></div>
+
+    <!-- ===================== JAVASCRIPT (interatividade) ===================== -->
+    <script>
+    // Sons (opcional)
+    const hoverSound = new Audio("sounds/hover.mp3");
+    const clickSound = new Audio("sounds/click.mp3");
+
+    // Seleciona os botões
+    const startBtn = document.getElementById("startBtn");
+    const configBtn = document.getElementById("configBtn");
+    const creditsBtn = document.getElementById("creditsBtn");
+
+    // Efeito sonoro de hover
+    document.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("mouseenter", () => {
+            if (!btn.disabled) hoverSound.play();
+        });
+    });
+
+    // Clique em “Iniciar Jogo”
+    startBtn.addEventListener("click", () => {
+        clickSound.play();
+        console.log("Iniciando o jogo...");
+        // Aqui você pode carregar a próxima página do jogo:
+        // window.location.href = "game.php";
+    });
+
+    // Clique em “Créditos”
+    creditsBtn.addEventListener("click", () => {
+        clickSound.play();
+        alert("Desenvolvido por [Seu Nome / Estúdio]");
+    });
+
+    // Clique em “Configurações” (está desativado)
+    configBtn.addEventListener("click", () => {
+        clickSound.play();
+        alert("Configurações desativadas nesta versão beta!");
+    });
+    </script>
+</body>
+</html> <!-- ← AQUI TERMINA O HTML -->
